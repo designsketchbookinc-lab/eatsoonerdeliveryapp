@@ -21,14 +21,16 @@ All of this is enforced by the database (`supabase/schema.sql`), not just the sc
 
 ## Setting it up
 
-Someone with access to Supabase and Vercel does this once. It's free on both services' free plans.
+Someone with access to Supabase and Netlify does this once. It's free on both services' free plans. (Vercel's free Hobby plan doesn't allow business use, so Eat Sooner is hosted on Netlify, like the Sincere Turtle Express portal.) Suggested address: `https://eatsooner.netlify.app`.
 
 1. **Supabase:** create a new project. Open the SQL editor, paste all of `supabase/schema.sql`, and run it.
 2. **Supabase login settings:** under Authentication → URL Configuration, set the Site URL to the app's web address and add `https://YOUR-ADDRESS/auth/callback` to the redirect URLs. Email confirmation can stay on.
-3. **Vercel:** create a new project from this GitHub repository and set the **Root Directory to `web`**. Add these environment variables (from Supabase → Project Settings → API):
+3. **Netlify:** Add new project → Import from GitHub → `designsketchbookinc-lab/eatsoonerdeliveryapp` (if the repo isn't listed, give the Netlify GitHub app access to it). The build settings come from `netlify.toml` at the repo root (base directory `web`). Name the project `eatsooner` so the address is `https://eatsooner.netlify.app`. Add these environment variables (from Supabase → Project Settings → API), then deploy:
    - `NEXT_PUBLIC_SUPABASE_URL`
-   - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
-   - `NEXT_PUBLIC_SITE_URL` (the app's web address, for example `https://eatsooner.vercel.app`)
+   - `NEXT_PUBLIC_SUPABASE_ANON_KEY` (the publishable/anon key, never the service role key)
+   - `NEXT_PUBLIC_SITE_URL` (the app's web address, for example `https://eatsooner.netlify.app`)
+
+   Make sure the site isn't left Private or password-protected (Site configuration → Access & security), or visitors get a 401.
 4. **Make the first admin:** sign up in the app as a restaurant with the admin's email, confirm the email, then run this in the Supabase SQL editor:
 
    ```sql

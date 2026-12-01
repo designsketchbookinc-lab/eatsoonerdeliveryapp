@@ -1,0 +1,9 @@
+# Netlify build settings for the Eat Sooner web app (free plan).
+# The app lives in web/, so Netlify builds from there.
+[build]
+  base = "web"
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "20"
